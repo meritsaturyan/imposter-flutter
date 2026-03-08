@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
-import 'premium_service.dart';
+import 'premium_service_stub.dart'
+    if (dart.library.io) 'premium_service.dart';
 
 /// Subscription button: price 1.99$/month, restore purchases.
 /// When [PremiumService.isPremium] is true, shows "Premium ✅" and no ad placeholder.
@@ -37,10 +37,11 @@ class _SubscribeButtonState extends State<SubscribeButton> {
   /// Price from store or fallback 1.99$/month.
   String get _priceLabel {
     final product = premium.products
-        .where((p) => p.id == PremiumService.kNoAdsMonthly)
+        .where((p) => (p as dynamic).id == PremiumService.kNoAdsMonthly)
         .firstOrNull;
-    if (product != null && product.price.isNotEmpty) {
-      return product.price;
+    final price = (product as dynamic?)?.price as String?;
+    if (price != null && price.isNotEmpty) {
+      return price;
     }
     return r'$1.99';
   }

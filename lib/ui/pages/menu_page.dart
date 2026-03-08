@@ -4,7 +4,8 @@ import '../widgets/red_button.dart';
 import '../../ads/ad_service.dart';
 import '../../ads/direct_banner.dart';
 import '../../app.dart';
-import '../../premium/premium_service.dart';
+import '../../premium/premium_service_stub.dart'
+    if (dart.library.io) '../../premium/premium_service.dart';
 import '../../premium/subscribe_button.dart';
 import 'category_page.dart';
 

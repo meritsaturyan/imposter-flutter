@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'ads/ad_service.dart';
 import 'app.dart';
 import 'controller/game_controller.dart';
-import 'premium/premium_service.dart';
+import 'premium/premium_service_stub.dart'
+    if (dart.library.io) 'premium/premium_service.dart';
 import 'services/words_service.dart';
 
 void main() async {

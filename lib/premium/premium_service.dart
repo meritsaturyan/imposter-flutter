@@ -18,7 +18,9 @@ class PremiumService {
 
   final ValueNotifier<bool> isPremiumNotifier = ValueNotifier(false);
 
-  List<ProductDetails> products = [];
+  List<dynamic> products = [];
+  List<ProductDetails> get _productDetails =>
+      products.cast<ProductDetails>();
   bool _inited = false;
 
   Future<void> init() async {
@@ -36,7 +38,7 @@ class PremiumService {
         print('PremiumService: product $kNoAdsMonthly not found in store');
       }
     }
-    products = resp.productDetails;
+    products = List<dynamic>.from(resp.productDetails);
 
     await _iap.restorePurchases();
   }
@@ -48,7 +50,7 @@ class PremiumService {
 
   Future<void> buyNoAdsMonthly() async {
     ProductDetails? product;
-    for (final p in products) {
+    for (final p in _productDetails) {
       if (p.id == kNoAdsMonthly) {
         product = p;
         break;

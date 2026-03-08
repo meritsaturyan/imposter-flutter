@@ -5,7 +5,8 @@ import '../widgets/ghost_button.dart';
 import '../../ads/ad_service.dart';
 import '../../ads/direct_video_ad.dart';
 import '../../app.dart';
-import '../../premium/premium_service.dart';
+import '../../premium/premium_service_stub.dart'
+    if (dart.library.io) '../../premium/premium_service.dart';
 import 'vote_page.dart';
 import 'result_page.dart';
 
