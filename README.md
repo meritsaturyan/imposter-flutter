@@ -21,3 +21,11 @@ flutter run
   - `menu_blur.JPG` → `assets/menu_blur.jpg` (размытый фон для остальных экранов)
 
 Если этих файлов нет, приложение покажет тёмный фон вместо картинок.
+
+## GitHub Pages (веб-версия)
+
+При пуше в ветку `main` GitHub Actions собирает Flutter Web и публикует на GitHub Pages.
+
+**Включение:** в репозитории **Settings → Pages → Build and deployment**: Source = **GitHub Actions**. После первого пуша с workflow сайт будет доступен по адресу:
+
+**https://meritsaturyan.github.io/imposter-flutter/**
