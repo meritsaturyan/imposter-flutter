@@ -16,14 +16,13 @@ class ResultPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ctrl = GameControllerScope.of(context);
-    final title = teamWon ? 'Հաղթանակ' : 'Հաղթեց իմպոստորը';
+    final title = teamWon ? 'Հաղթանակ' : 'Պարտություն';
     final titleColor = teamWon
         ? const Color(0xFF26F240)
         : const Color(0xFFF22626);
-    final impostorsStr = (ctrl.state.impostorIds)
-        .map((i) => ctrl.playerDisplayName(i))
-        .join(', ');
-    final details = 'Բառը՝ ${ctrl.state.word}\nԻմպոստոր(ներ)՝ $impostorsStr';
+    final String details = teamWon
+        ? 'Բառը՝ ${ctrl.state.word}\nԻմպոստոր(ներ)՝ ${(ctrl.state.impostorIds).map((i) => ctrl.playerDisplayName(i)).join(', ')}'
+        : 'Բառը՝ ${ctrl.state.word}';
 
     return BgScaffold(
       backgroundImagePath: _bgAsset,

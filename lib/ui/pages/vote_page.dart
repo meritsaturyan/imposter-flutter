@@ -120,8 +120,15 @@ class _VotePageState extends State<VotePage> {
         (_) => false,
       );
     } else {
-      ctrl.addPenaltyAndResumeRound();
-      Navigator.of(context).pop(); // back to RoundPage
+      if (!PremiumService.instance.isPremium &&
+          AdService.instance.roundEndVideo != null) {
+        await showDirectVideoAd(context, AdService.instance.roundEndVideo!);
+      }
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const ResultPage(teamWon: false)),
+        (_) => false,
+      );
     }
   }
 }
